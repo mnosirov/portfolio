@@ -66,9 +66,11 @@ export default function Footer() {
             className="interactive-element group relative flex items-center justify-center w-12 h-12 rounded-full border border-[#C9A84C]/40 hover:border-white transition-all duration-300"
             title={t("Yuqoriga qaytish", "Swoop to top")}
           >
-            <span className="font-serif text-sm tracking-widest text-[#C9A84C] group-hover:text-white group-hover:scale-105 duration-300">
-              MA
-            </span>
+            <img 
+              src="/logo.png" 
+              alt="Logo" 
+              className="h-5 w-auto object-contain brightness-0 invert opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-300" 
+            />
             <span className="absolute -bottom-5 max-h-0 overflow-hidden font-sans text-[7.5px] uppercase tracking-widest text-stone-500 group-hover:max-h-5 group-hover:bottom-[-20px] duration-300 select-none">
               {t("TEPAGA", "SCROLL_TOP")}
             </span>

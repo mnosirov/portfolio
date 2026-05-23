@@ -157,7 +157,7 @@ export default function App() {
             {/* Left side brand showcase panel on desktops */}
             <div className="hidden md:flex flex-col justify-between h-[350px] border-r border-white/10 pr-16 mr-16 text-left max-w-xs transition-all duration-700 delay-100 transform">
               <div>
-                <span className="font-serif text-3xl font-light tracking-[0.2em] text-[#C9A84C]">MA</span>
+                <img src="/logo.png" alt="Logo" className="h-10 w-auto object-contain brightness-0 invert" />
                 <p className="font-sans text-xs text-stone-400 font-light mt-4 leading-relaxed">
                   {language === "uz" ? '"AI bilan o\'yla, qalb bilan yarat."' : '"Think with AI, build with soul."'}
                 </p>

@@ -260,11 +260,17 @@ export default function Preloader({ onComplete }: PreloaderProps) {
         {/* ThreeJS mount screen */}
         <div ref={mountRef} className="absolute inset-0 w-[450px] h-[450px] -translate-y-6 pointer-events-none" />
 
-        {/* Typing monogram "MA" in center */}
+        {/* Monogram / Logo in center */}
         <div className="absolute flex items-center justify-center w-32 h-32">
-          <span className="font-serif text-5xl font-light text-dark tracking-widest text-[#0A0A0A] select-none">
-            {maText}
-          </span>
+          <img
+            src="/logo.png"
+            alt="Logo"
+            className="w-24 h-24 object-contain transition-all duration-700 ease-out"
+            style={{
+              opacity: progress / 100,
+              transform: `scale(${0.8 + (progress / 100) * 0.2})`,
+            }}
+          />
         </div>
 
         {/* Counter and status below */}
