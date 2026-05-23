@@ -1,0 +1,139 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --color-gold: #C9A84C;
+  --color-gold-light: #DFCD88;
+  --color-section-bg: #F5F5F0;
+  --color-dark: #0A0A0A;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #FFFFFF;
+}
+::-webkit-scrollbar-thumb {
+  background: #C9A84C;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #0A0A0A;
+}
+
+/* CSS for custom pointer on desktop */
+@media (min-width: 1024px) {
+  body {
+    cursor: none;
+  }
+  a, button, select, input, [role="button"], .interactive-element {
+    cursor: none !important;
+  }
+}
+
+/* Page styles & typography overrides */
+h1, h2, h3, h4, .font-serif {
+  font-family: var(--font-serif), serif;
+}
+
+body, p, span, div, button, input, textarea {
+  font-family: var(--font-sans), sans-serif;
+}
+
+/* Custom cursor tracker styles */
+.custom-cursor {
+  width: 8px;
+  height: 8px;
+  background-color: #C9A84C;
+  border-radius: 50%;
+  position: fixed;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 9999;
+  transition: width 0.2s, height 0.2s, background-color 0.2s;
+}
+
+.custom-cursor-follower {
+  width: 32px;
+  height: 32px;
+  border: 1px solid #C9A84C;
+  border-radius: 50%;
+  position: fixed;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 9998;
+  transition: transform 0.08s ease-out, width 0.3s, height 0.3s, border-color 0.3s;
+}
+
+.custom-cursor.active {
+  width: 12px;
+  height: 12px;
+  background-color: #0A0A0A;
+}
+
+.custom-cursor-follower.active {
+  width: 48px;
+  height: 48px;
+  border-color: #0A0A0A;
+  background-color: rgba(201, 168, 76, 0.05);
+}
+
+/* Graph paper grid background pattern */
+.grid-bg {
+  background-image: 
+    linear-gradient(to right, rgba(201, 168, 76, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(201, 168, 76, 0.05) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Custom noise overlay to simulate professional analog feels */
+.noise-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  content: "";
+  opacity: 0.15;
+  pointer-events: none;
+  z-index: 9990;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+/* 3D card flipping helper styles */
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+/* Unfolding Origami Physics Helpers */
+.origami-container {
+  perspective: 1500px;
+}
+
+.origami-fold {
+  transform-origin: top center;
+  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.8s ease;
+  transform-style: preserve-3d;
+}
+
+/* Magnet element tracking transitions */
+.magnet {
+  display: inline-block;
+  transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+}
